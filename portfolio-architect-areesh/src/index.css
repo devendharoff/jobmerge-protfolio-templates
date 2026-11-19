@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Geist', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-heading: 'Cabinet Grotesk', 'Hanken Grotesk', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #F6EEE3;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #F6EEE3;
+  color: #1A1916;
+  font-family: 'Geist', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom architectural grid styling */
+.arch-grid {
+  background-image: linear-gradient(to right, rgba(26, 25, 22, 0.05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(26, 25, 22, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F6EEE3;
+}
+::-webkit-scrollbar-thumb {
+  background: #d8cebf;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1A1916;
+}
