@@ -13,7 +13,22 @@ import FooterSection from './components/FooterSection';
 
 export const App: React.FC = () => {
   useEffect(() => {
-    // 1. Intersection Observer for stagger entrance animations
+    // 1. Target all animated elements
+    const selector = [
+      '.hd3-hero', '.abt', '.abt-photos', '.abt-closing',
+      '.svc', '.svc-head', '.svc-card',
+      '.prj', '.prj-card',
+      '.prc', '.prc-top', '.prc-mwrap',
+      '.exp', '.exp-head', '.exp-row',
+      '.gal', '.gal-awards',
+      '.rev', '.rev-title-wrap', '.rev-intro', '.rev-main', '.rev-trust',
+      '.prz', '.prz-top', '.prz-meta', '.prz-row', '.prz-mwrap',
+      '.cta', '.cta-eyebrow', '.cta-photos',
+      '.ftr', '.ftr-top', '.ftr-bottom', '.ftr-big'
+    ].join(', ');
+
+    const elements = document.querySelectorAll(selector);
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -22,13 +37,20 @@ export const App: React.FC = () => {
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -50px 0px' }
+      { threshold: 0.05, rootMargin: '100px 0px 100px 0px' }
     );
 
-    const animatedElements = document.querySelectorAll(
-      '.abt, .abt-photos, .abt-closing, .svc, .svc-head, .svc-card, .prj, .prc, .prc-top, .prc-mwrap, .exp, .exp-head, .exp-row, .gal, .gal-awards, .rev, .rev-title-wrap, .rev-intro, .rev-main, .rev-trust, .prz, .prz-top, .prz-meta, .prz-row, .prz-mwrap, .cta, .cta-eyebrow, .cta-photos, .ftr, .ftr-top, .ftr-bottom, .ftr-big'
-    );
-    animatedElements.forEach((el) => observer.observe(el));
+    elements.forEach((el) => observer.observe(el));
+
+    // Fallback: trigger is-in for elements already in or near view
+    setTimeout(() => {
+      elements.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 1.5) {
+          el.classList.add('is-in');
+        }
+      });
+    }, 200);
 
     // 2. Scroll listener to calculate dynamic CSS progress variables
     const handleScroll = () => {
