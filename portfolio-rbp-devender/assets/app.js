@@ -1,6 +1,7 @@
+import './style.css';
 import { initShaderFlow } from './shader-flow.js';
 
-document.addEventListener('DOMContentLoaded', () => {
+function bootstrap() {
   // 1. Initialize ShaderFlow WebGL Background in Hero
   const shaderContainer = document.getElementById('shader-flow-bg');
   if (shaderContainer) {
@@ -14,15 +15,15 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateThemeIcons() {
     const isDark = document.documentElement.classList.contains('dark');
     document.querySelectorAll('.lucide-sun').forEach(sun => {
-      sun.className.baseVal = `lucide lucide-sun absolute inset-0 h-4 w-4 text-foreground transition-all duration-300 ${
-        isDark ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-0 opacity-0'
-      }`;
+      sun.setAttribute('class', `lucide lucide-sun absolute inset-0 h-4 w-4 text-foreground transition-all duration-300 ${
+        isDark ? '-rotate-90 scale-0 opacity-0' : 'rotate-0 scale-100 opacity-100'
+      }`);
     });
 
     document.querySelectorAll('.lucide-moon').forEach(moon => {
-      moon.className.baseVal = `lucide lucide-moon absolute inset-0 h-4 w-4 text-foreground transition-all duration-300 ${
-        isDark ? 'rotate-90 scale-0 opacity-0' : 'rotate-0 scale-100 opacity-100'
-      }`;
+      moon.setAttribute('class', `lucide lucide-moon absolute inset-0 h-4 w-4 text-foreground transition-all duration-300 ${
+        isDark ? 'rotate-0 scale-100 opacity-100' : 'rotate-90 scale-0 opacity-0'
+      }`);
     });
   }
 
@@ -121,4 +122,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 1600);
     });
   });
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootstrap);
+} else {
+  bootstrap();
+}
