@@ -1,0 +1,9 @@
+{
+  "name": "portfolio-studio-rydge",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite --port 5179 --host",
+    "preview": "vite preview --port 5179 --host"
+  }
+}

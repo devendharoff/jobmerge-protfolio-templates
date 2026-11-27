@@ -103,5 +103,18 @@ export const projects: Project[] = [
     live: "https://teamz09.netlify.app/",
     glowColor: "rgba(99, 102, 241, 0.25)",
     accentBg: "from-indigo-600/30 via-purple-600/10 to-transparent"
+  },
+  {
+    id: "08",
+    num: "08",
+    shortName: "Noa Ellsworth",
+    title: "Noa Ellsworth — Botanist Portfolio",
+    category: "3D WebGL Experience",
+    tech: ["Three.js", "WebGL", "GLSL Shaders", "Point Cloud"],
+    description: "Full-screen portfolio hero where botanist Noa Ellsworth is drawn from 66,000 soft glowing dots in WebGL with interactive cursor lighting, dynamic head tracking, and glint sweeps.",
+    image: "/assets/project-01.jpg",
+    live: "/portfolio-noa-ellsworth.html",
+    glowColor: "rgba(127, 168, 163, 0.35)",
+    accentBg: "from-emerald-950/40 via-teal-900/20 to-transparent"
   }
 ];

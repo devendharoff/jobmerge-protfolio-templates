@@ -1,0 +1,9 @@
+{
+  "name": "portfolio-eldominico",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite --port 5182 --host",
+    "preview": "vite preview --port 5182 --host"
+  }
+}

@@ -239,7 +239,6 @@ a:hover .hd3-roll-a, a:hover .hd3-roll-b { transform: translateY(-100%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hd3-bar, .hd3-bg video, .hd3-shade, .hd3-fade, .hd3-lrun, .hd3-tc, .hd3-fstrip, .hd3-fstrip img, .hd3-mesh, .hd3-amp, .hd3-feature, .hd3-li, .hd3-spark { animation: none !important; opacity: 1 !important; transform: none !important; clip-path: none !important; }
   .hd3-bg, .hd3-head { transform: none !important; }
 }
 
@@ -420,8 +419,6 @@ a:hover .hd3-roll-a, a:hover .hd3-roll-b { transform: translateY(-100%); }
 .abt-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .abt-frame, .abt-frame img { animation: none !important; transform: none !important; }
-  .abt-card, .abt-closing > * { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
 
 
@@ -633,8 +630,6 @@ a:hover .hd3-roll-a, a:hover .hd3-roll-b { transform: translateY(-100%); }
 @media (prefers-reduced-motion: reduce) {
   .svc-word, .svc-sub, .svc-roll > span, .svc-rule, .svc-marker, .svc-ltr, .svc-strip, .svc-strip img,
   .svc-text, .svc-items li, .svc-ticks, .svc-plus svg {
-    animation: none !important;
-    transition: none !important; opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important;
   }
 }
 
@@ -753,7 +748,6 @@ a:hover .hd3-roll-a, a:hover .hd3-roll-b { transform: translateY(-100%); }
 .prj-m .prj-statement { font-size: calc(30 * var(--u)); line-height: 1.15; }
 
 @media (prefers-reduced-motion: reduce) {
-  .prj-center, .prj-center video, .prj-card-in, .prj-line > span { transition: none !important; transform: none !important; opacity: 1 !important; translate: none !important; }
 }
 
 
@@ -884,8 +878,6 @@ a:hover .hd3-roll-a, a:hover .hd3-roll-b { transform: translateY(-100%); }
 .prc-mwrap.is-in .prc-step { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .prc-word, .prc-meta-left > *, .prc-hl > span, .prc-mwrap .prc-step { transition: none !important; transform: none !important; opacity: 1 !important; filter: none !important; }
-  .prc-star svg, .prc-count-c { animation: none !important; }
 }
 
 
@@ -976,7 +968,6 @@ a:hover .hd3-roll-a, a:hover .hd3-roll-b { transform: translateY(-100%); }
 .exp-m .exp-text { margin-top: 14px; font-size: 14px; line-height: 1.6; }
 
 @media (prefers-reduced-motion: reduce) {
-  .exp-tl, .exp-intro, .exp-roll-in, .exp-rule-line, .exp-text { transition: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
 }
 
 
@@ -1154,8 +1145,6 @@ a:hover .hd3-roll-a, a:hover .hd3-roll-b { transform: translateY(-100%); }
 .gal-m .gal-mq-track { --mq-dur: 88s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .gal-mq-track { animation: none !important; }
-  .gal-cols span, .gal-stat { transition: none !important; transform: none !important; opacity: 1 !important; }
 }
 
 
@@ -1366,8 +1355,6 @@ a:hover .hd3-roll-a, a:hover .hd3-roll-b { transform: translateY(-100%); }
 .rev-m .rev-logo-ic { width: 22px; height: 22px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .rev-title-wrap, .rev-intro-l > *, .rev-rating > *, .rev-trust-l > *, .rev-rule { transition: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
-  .rev-c, .rev-strip, .rev-strip img, .rev-slot-in, .rev-slot-out, .rev-who > * { animation: none !important; opacity: 1; filter: none; transform: none; }
 }
 
 
@@ -1617,8 +1604,6 @@ a:hover .hd3-roll-a, a:hover .hd3-roll-b { transform: translateY(-100%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .prz-word, .prz-hl, .prz-intro { transition: none !important; transform: none !important; opacity: 1 !important; filter: none !important; }
-  .prz-tc, .prz-digit, .prz-unit, .prz-live::after { animation: none !important; }
 }
 
 
@@ -1767,8 +1752,6 @@ a:hover .hd3-roll-a, a:hover .hd3-roll-b { transform: translateY(-100%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cta-eyebrow-t, .cta-eyebrow-line, .cta-marquee, .cta-card { transition: none !important; opacity: 1 !important; transform: none !important; }
-  .cta-run { animation: none !important; }
 }
 
 
@@ -1939,6 +1922,4 @@ a.ftr-row:hover { color: var(--brand); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ftr-bl-in { animation: none !important; }
-  .ftr-div, .ftr-col > *, .ftr-tl, .ftr-meta > *, .ftr-big-run, .ftr-bl { transition: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
 }

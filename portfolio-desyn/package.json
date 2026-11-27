@@ -1,0 +1,9 @@
+{
+  "name": "portfolio-desyn",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite --port 5181 --host",
+    "preview": "vite preview --port 5181 --host"
+  }
+}
