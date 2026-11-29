@@ -1,6 +1,6 @@
 # Portfolio Templates Collection
 
-A collection of 11 premium, standalone reverse-engineered portfolio website templates covering modern tech, 3D motion, architecture, creative agencies, writing, and creator niches.
+A collection of 12 premium, standalone reverse-engineered portfolio website templates covering modern tech, 3D motion, architecture, creative agencies, writing, Japanese ink wash aesthetic, and creator niches.
 
 ## Available Portfolio Templates
 
@@ -17,6 +17,7 @@ A collection of 11 premium, standalone reverse-engineered portfolio website temp
 | **9** | [`portfolio-ugc-creator-jake`](./portfolio-ugc-creator-jake) | Jake — UGC Creator & Content Strategist | Video-first creator deck & social proof | `npm run dev:ugc` |
 | **10** | [`portfolio-writer-elias-ward`](./portfolio-writer-elias-ward) | Elias Ward — Novelist & Essayist | Literary print typography, essays & book archive | `npm run dev:writer` |
 | **11** | [`portfolio-noa-ellsworth`](./portfolio-noa-ellsworth) | Noa Ellsworth — Digital Product Designer | Clean modern UX/UI case study layout | `npm run dev:noa` |
+| **12** | [`portfolio-dad-digital-artisan`](./portfolio-dad-digital-artisan) | D.A.D. — Digital Artisan & Web Designer | Japanese Ink Wash (Sumi-e), Parallax GSAP, Custom Canvas | `npm run dev:dad` |
 
 ## Project Structure
 
@@ -26,6 +27,7 @@ Every portfolio folder is 100% self-contained with its own HTML, stylesheets, sc
 portiflios/
 ├── portfolio-architect-areesh/
 ├── portfolio-cinematic-devender/
+├── portfolio-dad-digital-artisan/
 ├── portfolio-desyn/
 ├── portfolio-devender-laptop-dive/
 ├── portfolio-eldominico/

@@ -2,7 +2,7 @@
   "name": "jobmerge-portfolio-templates",
   "version": "1.0.0",
   "private": true,
-  "description": "Collection of 11 premium reverse-engineered portfolio website templates",
+  "description": "Collection of 12 premium reverse-engineered portfolio website templates",
   "scripts": {
     "dev:cinematic": "npm --prefix portfolio-cinematic-devender run dev",
     "dev:dive": "npx vite portfolio-devender-laptop-dive --port 5178",
@@ -14,6 +14,7 @@
     "dev:real-estate": "npx vite portfolio-real-estate-anderson --port 5175",
     "dev:ugc": "npx vite portfolio-ugc-creator-jake --port 5174",
     "dev:writer": "npx vite portfolio-writer-elias-ward --port 5176",
-    "dev:noa": "npx vite portfolio-noa-ellsworth --port 5184"
+    "dev:noa": "npx vite portfolio-noa-ellsworth --port 5184",
+    "dev:dad": "npx vite portfolio-dad-digital-artisan --port 5185"
   }
 }
