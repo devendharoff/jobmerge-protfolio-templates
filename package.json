@@ -1,30 +1,19 @@
 {
-  "name": "portiflios",
-  "private": true,
+  "name": "jobmerge-portfolio-templates",
   "version": "1.0.0",
-  "type": "module",
+  "private": true,
+  "description": "Collection of 11 premium reverse-engineered portfolio website templates",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "clsx": "^2.1.1",
-    "framer-motion": "^12.4.7",
-    "lucide-react": "^0.475.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "react-icons": "^5.5.0",
-    "react-router-dom": "^7.2.0",
-    "tailwind-merge": "^3.0.1"
-  },
-  "devDependencies": {
-    "@tailwindcss/vite": "^4.0.6",
-    "@types/react": "^19.0.8",
-    "@types/react-dom": "^19.0.3",
-    "@vitejs/plugin-react": "^4.3.4",
-    "tailwindcss": "^4.0.6",
-    "typescript": "^5.7.3",
-    "vite": "^6.1.0"
+    "dev:cinematic": "npm --prefix portfolio-cinematic-devender run dev",
+    "dev:dive": "npx vite portfolio-devender-laptop-dive --port 5178",
+    "dev:desyn": "npx vite portfolio-desyn --port 5181",
+    "dev:eldominico": "npx vite portfolio-eldominico --port 5182",
+    "dev:lizel": "npx vite portfolio-lizel --port 5180",
+    "dev:studio-rydge": "npx vite portfolio-studio-rydge --port 5179",
+    "dev:architect": "npx vite portfolio-architect-areesh --port 5177",
+    "dev:real-estate": "npx vite portfolio-real-estate-anderson --port 5175",
+    "dev:ugc": "npx vite portfolio-ugc-creator-jake --port 5174",
+    "dev:writer": "npx vite portfolio-writer-elias-ward --port 5176",
+    "dev:noa": "npx vite portfolio-noa-ellsworth --port 5184"
   }
 }

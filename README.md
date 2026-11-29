@@ -1,41 +1,55 @@
-# Devender | Cinematic Portfolio
+# Portfolio Templates Collection
 
-Exact reverse-engineered reconstruction of Devender's cinematic portfolio website (`https://devendhar-portfolio-cinematic.vercel.app/`), recreated using **REA** (Reverse Engineer Anything) with React, TypeScript, Tailwind CSS, Framer Motion, and Lucide/FontAwesome icons.
+A collection of 11 premium, standalone reverse-engineered portfolio website templates covering modern tech, 3D motion, architecture, creative agencies, writing, and creator niches.
 
-## Features Reconstructed
+## Available Portfolio Templates
 
-1. **Cinematic Preloader**
-   - 5-second animated entrance with staggered icon reveals, typing URL banner (`devendhargopagoni.netlify.app`), and progress bar.
-2. **Interactive Navbar**
-   - Glassmorphic top bar, real-time live clock, smooth scrolling links, and mobile menu modal.
-3. **Hero Section**
-   - Background eye graphics (`hero-eye.png`), typewriter title with interactive gradient styling toggle on click, shiny shimmers, and live portfolio action button.
-4. **Marquee Ticker**
-   - Infinite rolling ticker highlighting competencies and capabilities.
-5. **Interactive About & 3D ID Badge**
-   - "✦ Available for work" typewriter tag, core stack tags with hover glow, smooth route transition into `/about`.
-   - 3D Interactive Hanging ID Badge with lanyard ribbon, metallic clip, mouse perspective tilt, cursor light reflection, front/back flip, and live status beacon.
-6. **3D Projects Carousel**
-   - Perspective 3D card tilt based on mouse coords, previous & next interactive cards, dynamic radial glow per project theme, live link buttons, progress indicators, arrow key navigation, and touch swipe gestures.
-7. **3D Interactive Skills Wall**
-   - Responsive perspective grid with neighbor-expansion hover physics (`scale(1.15)` on hover, `scale(1.05)` on adjacent neighbors), plus mobile fallback grid.
-8. **Contact & Social Hub**
-   - Glassmorphic direct WhatsApp messaging card with spinning conic glow border and mouse spotlight, direct email & WhatsApp triggers, social profile badges, and copyright.
-9. **Dedicated `/about` Page**
-   - Typewriter header, Core Expertise breakdown, What I Build tags, Why Clients Choose Me checklist, and interactive 3-second countdown "Download Resume" generator that exports an HTML resume file.
+| # | Folder | Title / Theme | Tech / Focus | Quick Start Command |
+|---|---|---|---|---|
+| **1** | [`portfolio-cinematic-devender`](./portfolio-cinematic-devender) | Devender — Full-Stack Developer & UI/UX | React 19, TypeScript, Tailwind CSS, Framer Motion | `npm run dev:cinematic` |
+| **2** | [`portfolio-devender-laptop-dive`](./portfolio-devender-laptop-dive) | Devender — Motion Design Portfolio | 3D Laptop Screen Dive Scroll, GSAP, Canvas | `npm run dev:dive` |
+| **3** | [`portfolio-desyn`](./portfolio-desyn) | Desyn — AI Portfolio Template | Framer Parity, Modern AI Product Showcase | `npm run dev:desyn` |
+| **4** | [`portfolio-eldominico`](./portfolio-eldominico) | El Dominico — Creative Studio | High-end Agency Portfolio, Interactive Grid | `npm run dev:eldominico` |
+| **5** | [`portfolio-lizel`](./portfolio-lizel) | Lizel Marquez — Webflow Template | Editorial typography, clean project showcases | `npm run dev:lizel` |
+| **6** | [`portfolio-studio-rydge`](./portfolio-studio-rydge) | Rydge Studio — Webflow Template | Minimalist luxury agency, smooth interactions | `npm run dev:studio-rydge` |
+| **7** | [`portfolio-architect-areesh`](./portfolio-architect-areesh) | Areesh — Architecture Studio | Brutalist & spatial architecture portfolio (Dubai) | `npm run dev:architect` |
+| **8** | [`portfolio-real-estate-anderson`](./portfolio-real-estate-anderson) | Anderson — Luxury Real Estate Advisor | Luxury property showcase & client conversion | `npm run dev:real-estate` |
+| **9** | [`portfolio-ugc-creator-jake`](./portfolio-ugc-creator-jake) | Jake — UGC Creator & Content Strategist | Video-first creator deck & social proof | `npm run dev:ugc` |
+| **10** | [`portfolio-writer-elias-ward`](./portfolio-writer-elias-ward) | Elias Ward — Novelist & Essayist | Literary print typography, essays & book archive | `npm run dev:writer` |
+| **11** | [`portfolio-noa-ellsworth`](./portfolio-noa-ellsworth) | Noa Ellsworth — Digital Product Designer | Clean modern UX/UI case study layout | `npm run dev:noa` |
 
-## Getting Started
+## Project Structure
+
+Every portfolio folder is 100% self-contained with its own HTML, stylesheets, scripts, and local assets:
+
+```text
+portiflios/
+├── portfolio-architect-areesh/
+├── portfolio-cinematic-devender/
+├── portfolio-desyn/
+├── portfolio-devender-laptop-dive/
+├── portfolio-eldominico/
+├── portfolio-lizel/
+├── portfolio-noa-ellsworth/
+├── portfolio-real-estate-anderson/
+├── portfolio-studio-rydge/
+├── portfolio-ugc-creator-jake/
+├── portfolio-writer-elias-ward/
+├── package.json
+└── README.md
+```
+
+## Running Any Template Locally
+
+You can launch any template using Vite directly from the root using npm scripts:
 
 ```bash
-# Install dependencies
-npm install
+# Example: Launch the Cinematic Devender portfolio
+npm run dev:cinematic
 
-# Start local development server
-npm run dev
+# Example: Launch the Desyn portfolio
+npm run dev:desyn
 
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
+# Example: Launch the 3D Laptop Dive portfolio
+npm run dev:dive
 ```
