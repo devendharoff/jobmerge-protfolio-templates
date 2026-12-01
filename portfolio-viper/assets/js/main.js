@@ -1,13 +1,13 @@
-// VIPER Template — Interactions & Framer-Parity Animations
+// VIPER Template — Framer-Parity Scroll & Motion Engine
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Orange-Red Preloader Curtain Reveal
+  // 1. 9-Column Vertical Blinds Preloader
   const preloader = document.getElementById('preloader');
   const counterEl = document.getElementById('preloader-counter');
 
   if (preloader && counterEl) {
     let pct = 0;
     const stepInterval = setInterval(() => {
-      pct += Math.floor(Math.random() * 18) + 12;
+      pct += Math.floor(Math.random() * 18) + 14;
       if (pct >= 100) {
         pct = 100;
         counterEl.textContent = '100';
@@ -15,46 +15,27 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => {
           preloader.classList.add('is-done');
           document.body.classList.add('loaded');
-        }, 180);
+        }, 160);
       } else {
         counterEl.textContent = String(pct).padStart(2, '0');
       }
-    }, 45);
+    }, 40);
   } else {
     document.body.classList.add('loaded');
   }
 
-  // 2. Sticky Header Scroll State
+  // 2. Scroll-Linked Framer Parallax, Sticky Hero Curtain, & Card Stack Motion
   const header = document.querySelector('.site-header');
+  const heroSection = document.getElementById('hero');
   const heroParallax = document.getElementById('hero-parallax-img');
+  const heroCols = document.querySelectorAll('.hero-col');
+  const colSpeeds = { '1': -80, '2': -110, '3': -180, '4': -100, '5': -50 };
 
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    if (header) {
-      header.classList.toggle('scrolled', y > 40);
-    }
-    if (heroParallax && y < window.innerHeight * 1.2) {
-      heroParallax.style.transform = `translate3d(0, ${y * 0.16}px, 0) scale(1.04)`;
-    }
-  }, { passive: true });
+  const aboutStack = document.querySelector('.about-cards-stack');
+  const cardBack = document.querySelector('.card-back');
+  const cardMid = document.querySelector('.card-mid');
+  const cardFront = document.querySelector('.card-front');
 
-  // 3. Scroll Reveal Observer
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && reveals.length > 0) {
-    const revealObs = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -50px 0px', threshold: 0.08 });
-    reveals.forEach(el => revealObs.observe(el));
-  } else {
-    reveals.forEach(el => el.classList.add('is-visible'));
-  }
-
-  // 4. Process Step & Progress Bar Interaction
   const processSteps = document.querySelectorAll('.process-step');
   const progTabs = document.querySelectorAll('.prog-tab');
   const progFill = document.getElementById('process-progress-fill');
@@ -65,6 +46,106 @@ document.addEventListener('DOMContentLoaded', () => {
     processSteps.forEach(s => s.classList.toggle('active', s.dataset.progress === val));
   };
 
+  let ticking = false;
+  const updateScrollFX = () => {
+    const y = window.scrollY;
+    const vh = window.innerHeight || 900;
+
+    // Header state
+    if (header) {
+      header.classList.toggle('scrolled', y > 40);
+    }
+
+    // Sticky Hero curtain scale/fade + parallax portrait + 5-col stagger
+    if (heroSection && y <= vh * 1.25) {
+      const progress = Math.min(1, Math.max(0, y / vh));
+      heroSection.style.opacity = String(1 - progress * 0.55);
+      heroSection.style.transform = `scale(${1 - progress * 0.05})`;
+      if (heroParallax) {
+        heroParallax.style.transform = `translate3d(0, ${y * 0.16}px, 0) scale(${1.04 + progress * 0.06})`;
+      }
+      heroCols.forEach(col => {
+        const targetY = colSpeeds[col.dataset.col] || -80;
+        col.style.transform = `translate3d(0, ${progress * targetY}px, 0)`;
+      });
+    }
+
+    // About 3-Card Stack Scroll Parallax (speed: 105)
+    if (aboutStack && cardBack && cardMid && cardFront) {
+      const rect = aboutStack.getBoundingClientRect();
+      if (rect.top < vh && rect.bottom > 0) {
+        const p = (vh - rect.top) / (vh + rect.height);
+        const shift = (p - 0.5) * 48;
+        cardBack.style.transform = `translate3d(${-110 - shift * 0.6}px, ${shift * 0.5}px, 0) rotate(${-8 - shift * 0.08}deg) scale(0.92)`;
+        cardMid.style.transform = `translate3d(0, ${-10 - shift * 0.45}px, 0) rotate(${1 + shift * 0.03}deg)`;
+        cardFront.style.transform = `translate3d(${115 + shift * 0.6}px, ${shift * 0.35}px, 0) rotate(${8 + shift * 0.08}deg) scale(0.95)`;
+      }
+    }
+
+    // Process Steps Auto-Sync on Scroll
+    if (processSteps.length > 0) {
+      let activeVal = null;
+      processSteps.forEach(step => {
+        const r = step.getBoundingClientRect();
+        if (r.top <= vh * 0.55 && r.bottom >= vh * 0.2) {
+          activeVal = step.dataset.progress;
+        }
+      });
+      if (activeVal) setProcessProgress(activeVal);
+    }
+
+    ticking = false;
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateScrollFX);
+      ticking = true;
+    }
+  }, { passive: true });
+  updateScrollFX();
+
+  // 3. Framer "3D Look" Mouse-Tracking Perspective
+  const heroDisplay = document.querySelector('.hero-display');
+  let mouseX = 0, mouseY = 0;
+  let currentX = 0, currentY = 0;
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = (e.clientX / window.innerWidth - 0.5);
+    mouseY = (e.clientY / window.innerHeight - 0.5);
+  }, { passive: true });
+
+  const animate3DLook = () => {
+    currentX += (mouseX - currentX) * 0.08;
+    currentY += (mouseY - currentY) * 0.08;
+
+    if (aboutStack) {
+      aboutStack.style.transform = `perspective(1200px) rotateY(${currentX * 10}deg) rotateX(${-currentY * 10}deg)`;
+    }
+    if (heroDisplay) {
+      heroDisplay.style.transform = `perspective(1200px) rotateY(${currentX * 4}deg) rotateX(${-currentY * 3}deg)`;
+    }
+    requestAnimationFrame(animate3DLook);
+  };
+  requestAnimationFrame(animate3DLook);
+
+  // 4. IntersectionObserver for onInView Reveals & Image Scale-Out
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && reveals.length > 0) {
+    const revealObs = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -40px 0px', threshold: 0.08 });
+    reveals.forEach(el => revealObs.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('is-visible'));
+  }
+
+  // 5. Process Step Click Controls
   processSteps.forEach(step => {
     step.addEventListener('click', () => setProcessProgress(step.dataset.progress));
   });
@@ -72,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
     tab.addEventListener('click', () => setProcessProgress(tab.dataset.val));
   });
 
-  // 5. Animated Stats Counters
+  // 6. Animated Stats Counters (layerInView)
   const statNums = document.querySelectorAll('.stat-num');
   const statsGrid = document.querySelector('.stats-grid');
   let statsAnimated = false;
@@ -103,7 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
     statsObs.observe(statsGrid);
   }
 
-  // 6. Monthly / Annual Pricing Toggle
+  // 7. Monthly / Annual Pricing Toggle
   const billingSwitch = document.getElementById('billing-switch');
   const labelMonthly = document.getElementById('label-monthly');
   const labelAnnual = document.getElementById('label-annual');
@@ -126,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 7. FAQ Smooth Accordion
+  // 8. FAQ Smooth Accordion
   const faqItems = document.querySelectorAll('.faq-item');
   faqItems.forEach(item => {
     const btn = item.querySelector('.faq-q');
@@ -139,7 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 8. Contact Form Feedback
+  // 9. Contact Form Feedback
   const form = document.getElementById('viper-contact-form');
   if (form) {
     form.addEventListener('submit', (e) => {
