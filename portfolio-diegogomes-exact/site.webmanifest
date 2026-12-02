@@ -1,0 +1,16 @@
+{
+  "name": "Diego Gomes",
+  "short_name": "Diego Gomes",
+  "description": "Human taste. AI speed. Brand, motion and AI content from Amsterdam.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "lang": "en",
+  "background_color": "#0C0815",
+  "theme_color": "#0C0815",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
